@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZH — Executive Ownership Operating System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0D1B2A; --navy-mid: #1A2E42; --navy-light: #243B55;
+    --gold: #C9A84C; --gold-light: #E8C97A; --gold-dim: #8A6E30;
+    --red: #8B1A1A; --red-bg: #FDF5F5; --red-border: #E8BBBB;
+    --green: #1A4D2E; --green-bg: #F0F7F0; --green-border: #A8D5B5;
+    --cream: #F7F3EC; --cream-mid: #EDE8DF; --cream-dark: #D9D2C5;
+    --text-main: #0D1B2A; --text-mid: #3A4A5C; --text-muted: #7A8899;
+    --white: #FFFFFF; --radius: 10px; --radius-lg: 16px;
+  }
+  html { font-size: 16px; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-main); min-height: 100vh; }
+
+  .topbar { background: var(--navy); padding: 14px 48px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--navy-light); }
+  .topbar-left { display: flex; align-items: center; gap: 16px; }
+  .topbar-logo { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--gold-light); }
+  .topbar-divider { width: 1px; height: 20px; background: var(--navy-light); }
+  .topbar-title { font-size: 13px; color: rgba(255,255,255,0.45); }
+  .topbar-actions { display: flex; gap: 10px; }
+  .btn { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; padding: 8px 18px; border-radius: 8px; cursor: pointer; border: none; transition: all 0.15s; }
+  .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+  .btn-gold { background: var(--gold); color: var(--navy); font-weight: 600; }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-outline { background: transparent; border: 1px solid var(--cream-dark); color: var(--text-mid); }
+  .btn-outline:hover { border-color: var(--navy); color: var(--navy); background: var(--cream-mid); }
+
+  .main { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  .page-header { margin-bottom: 40px; }
+  .page-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 10px; }
+  .page-h1 { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--navy); line-height: 1.15; margin-bottom: 8px; }
+  .page-sub { font-size: 14px; color: var(--text-muted); }
+
+  .card { background: var(--white); border: 1px solid var(--cream-dark); border-radius: var(--radius-lg); padding: 28px 32px; margin-bottom: 20px; }
+  .card-title { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--cream-mid); }
+  .card-red { border-color: var(--red-border); background: var(--red-bg); }
+  .card-green { border-color: var(--green-border); background: var(--green-bg); }
+  .card-title-red { color: var(--red); border-bottom-color: var(--red-border); }
+  .card-title-green { color: var(--green); border-bottom-color: var(--green-border); }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+  .form-input { font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text-main); background: var(--cream); border: 1px solid var(--cream-dark); border-radius: 8px; padding: 10px 14px; outline: none; transition: border-color 0.15s; }
+  .form-input:focus { border-color: var(--gold); background: #fff; }
+
+  .factor { border: 1px solid var(--cream-mid); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 12px; background: var(--white); transition: border-color 0.2s; }
+  .factor:hover { border-color: var(--cream-dark); }
+  .factor-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .factor-info { flex: 1; }
+  .factor-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 4px; }
+  .factor-name { font-size: 16px; font-weight: 500; color: var(--text-main); margin-bottom: 3px; }
+  .factor-q { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+  .factor-peso { font-size: 12px; font-weight: 600; color: var(--navy); background: var(--cream); border: 1px solid var(--cream-dark); border-radius: 6px; padding: 4px 10px; white-space: nowrap; flex-shrink: 0; }
+  .slider-row { display: flex; align-items: center; gap: 16px; }
+  .slider-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); margin-top: 6px; padding: 0 2px; }
+  input[type=range] { flex: 1; -webkit-appearance: none; height: 4px; border-radius: 2px; background: var(--cream-dark); outline: none; cursor: pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--navy); border: 3px solid var(--white); box-shadow: 0 0 0 1px var(--cream-dark), 0 2px 6px rgba(13,27,42,0.2); cursor: pointer; transition: background 0.15s; }
+  input[type=range]::-webkit-slider-thumb:hover { background: var(--gold); }
+  .score-pill { display: flex; flex-direction: column; align-items: center; min-width: 52px; }
+  .score-num { font-size: 24px; font-weight: 600; color: var(--text-main); line-height: 1; }
+  .score-denom { font-size: 11px; color: var(--text-muted); }
+  .dots-row { display: flex; gap: 4px; margin-top: 8px; }
+  .dot { width: 20px; height: 5px; border-radius: 3px; background: var(--cream-dark); transition: background 0.2s; }
+  .dot.on { background: var(--gold); }
+  .dot.high { background: var(--navy); }
+
+  /* MULTIPLIERS */
+  .mult-grid { display: grid; gap: 10px; }
+  .mult-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--green-border); border-radius: var(--radius); background: var(--white); cursor: pointer; transition: all 0.15s; }
+  .mult-item:hover { border-color: var(--green); background: var(--green-bg); }
+  .mult-item.active { border-color: var(--green); background: var(--green-bg); }
+  .mult-check { width: 20px; height: 20px; border-radius: 4px; border: 2px solid var(--cream-dark); background: var(--white); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; font-size: 12px; color: transparent; }
+  .mult-item.active .mult-check { background: var(--green); border-color: var(--green); color: white; }
+  .mult-label { flex: 1; font-size: 13px; color: var(--text-main); }
+  .mult-value { font-size: 13px; font-weight: 600; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 6px; padding: 3px 10px; white-space: nowrap; }
+
+  /* TRIGGERS */
+  .trigger-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--red-border); border-radius: var(--radius); background: var(--white); cursor: pointer; transition: all 0.15s; margin-bottom: 8px; }
+  .trigger-item:hover { border-color: var(--red); background: var(--red-bg); }
+  .trigger-item.active { border-color: var(--red); background: var(--red-bg); }
+  .trigger-check { width: 20px; height: 20px; border-radius: 4px; border: 2px solid var(--cream-dark); background: var(--white); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; font-size: 12px; color: transparent; }
+  .trigger-item.active .trigger-check { background: var(--red); border-color: var(--red); color: white; }
+  .trigger-label { flex: 1; font-size: 13px; color: var(--text-main); }
+  .trigger-penalty { font-size: 13px; font-weight: 600; color: var(--red); background: var(--red-bg); border: 1px solid var(--red-border); border-radius: 6px; padding: 3px 10px; white-space: nowrap; }
+
+  /* RESULT */
+  .result-card { background: var(--navy); border-radius: var(--radius-lg); padding: 36px 40px; margin-top: 32px; position: relative; overflow: hidden; }
+  .result-card::before { content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle,rgba(201,168,76,0.1) 0%,transparent 70%); pointer-events:none; }
+  .result-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+  .result-score-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
+  .result-score-big { font-family: 'DM Serif Display', serif; font-size: 64px; color: var(--gold-light); line-height: 1; }
+  .result-score-sub { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 4px; }
+  .result-nivel { text-align: right; }
+  .nivel-badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 6px 16px; border-radius: 20px; margin-bottom: 6px; }
+  .nivel-desc { font-size: 12px; color: rgba(255,255,255,0.45); max-width: 240px; text-align: right; line-height: 1.5; }
+  .result-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 20px 0; }
+  .result-section-title { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 14px; }
+  .score-breakdown { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .score-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px 14px; }
+  .score-box-label { font-size: 10px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .score-box-val { font-size: 20px; font-weight: 600; color: rgba(255,255,255,0.9); }
+  .score-box-note { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+  .p-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-bottom: 20px; }
+  .p-cell { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px 14px; }
+  .p-cell-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 5px; }
+  .p-cell-value { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.4; }
+  .desglose-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .desglose-name { font-size: 12px; color: rgba(255,255,255,0.45); flex: 0 0 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .desglose-bar-wrap { flex: 1; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+  .desglose-bar { height: 100%; border-radius: 2px; background: var(--gold); transition: width 0.3s; }
+  .desglose-pts { font-size: 12px; font-weight: 600; color: var(--gold-light); min-width: 40px; text-align: right; }
+
+  @media print {
+    .no-print { display: none !important; }
+    .topbar { position: static; background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .result-card { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    input[type=range] { display: none; }
+  }
+  @media (max-width: 640px) {
+    .topbar { padding: 12px 20px; }
+    .main { padding: 24px 16px 60px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .p-grid { grid-template-columns: 1fr; }
+    .score-breakdown { grid-template-columns: 1fr; }
+    .result-top { flex-direction: column; }
+    .result-nivel { text-align: left; }
+    .nivel-desc { text-align: left; }
+    .card { padding: 20px; }
+    .result-card { padding: 24px; }
+    .topbar-title { display: none; }
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  .card, .factor, .result-card { animation: fadeUp 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">Zirdok Holdings</div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-title">Executive Ownership Operating System</div>
+  </div>
+  <div class="topbar-actions no-print">
+    <button class="btn btn-ghost" onclick="resetForm()">Limpiar</button>
+    <button class="btn btn-ghost" onclick="window.print()">Imprimir / PDF</button>
+    <button class="btn btn-gold" onclick="exportarJSON()">Exportar evaluación</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="page-header">
+    <div class="page-eyebrow">Executive Ownership Operating System</div>
+    <div class="page-h1">Evaluación de<br><em>Executive Coach</em></div>
+    <div class="page-sub">Puntaje base + multiplicadores extraordinarios − negative triggers. Resultado determina nivel y participación.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Datos generales</div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Nombre del coach</label><input type="text" class="form-input" id="coach-name" placeholder="Nombre completo" /></div>
+      <div class="form-group"><label class="form-label">Unidad de negocio</label><input type="text" class="form-input" id="unidad" placeholder="Ej. Servicia, Ariah, Batia..." /></div>
+      <div class="form-group"><label class="form-label">Rol del coach</label><input type="text" class="form-input" id="rol" placeholder="Ej. CEO Coach, Ops Strategy..." /></div>
+      <div class="form-group"><label class="form-label">Fecha de evaluación</label><input type="date" class="form-input" id="fecha" /></div>
+      <div class="form-group"><label class="form-label">Periodo evaluado</label><input type="text" class="form-input" id="periodo" placeholder="Ej. Q2 2025..." /></div>
+      <div class="form-group"><label class="form-label">Evaluador</label><input type="text" class="form-input" id="evaluador" placeholder="Nombre del evaluador" /></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Factores de evaluación — 8 dimensiones · Máximo 100 puntos base</div>
+    <div id="factors-container"></div>
+  </div>
+
+  <div class="card card-green">
+    <div class="card-title card-title-green">Score Multipliers — Eventos de valor extraordinario (selecciona si aplica)</div>
+    <div class="mult-grid" id="mult-container"></div>
+    <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">Solo aplica el multiplicador más alto seleccionado. Determinado por el board con evidencia documentada.</div>
+  </div>
+
+  <div class="card card-red">
+    <div class="card-title card-title-red">Negative Triggers — Mecanismos de reducción automática (selecciona si aplica)</div>
+    <div id="trigger-container"></div>
+    <div style="margin-top:4px; font-size:12px; color:var(--text-muted);">Las reducciones son acumulables. Triggers graves pueden escalar a revisión del acuerdo.</div>
+  </div>
+
+  <div class="result-card" id="result-section">
+    <div class="result-top">
+      <div>
+        <div class="result-score-label">Puntaje final</div>
+        <div class="result-score-big" id="score-big">0.0</div>
+        <div class="result-score-sub" id="score-sub">base 0.0 · sin ajustes</div>
+      </div>
+      <div class="result-nivel">
+        <div class="nivel-badge" id="nivel-badge" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5);">—</div>
+        <div class="nivel-desc" id="nivel-desc">Completa la evaluación</div>
+      </div>
+    </div>
+
+    <div class="score-breakdown" id="score-breakdown"></div>
+
+    <div class="result-divider"></div>
+    <div class="result-section-title">Participación recomendada en la unidad</div>
+    <div class="p-grid" id="p-grid"></div>
+
+    <div class="result-divider"></div>
+    <div class="result-section-title">Desglose por factor</div>
+    <div id="desglose"></div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <div class="card-title">Notas y observaciones</div>
+    <textarea class="form-input" id="notas" rows="5" placeholder="Contexto adicional, compromisos, áreas de mejora, observaciones del evaluador..." style="width:100%;resize:vertical;font-family:'DM Sans',sans-serif;line-height:1.6;"></textarea>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;" class="no-print">
+    <button class="btn btn-outline" onclick="resetForm()" style="flex:1;min-width:120px;">Limpiar todo</button>
+    <button class="btn btn-outline" onclick="window.print()" style="flex:1;min-width:120px;">Imprimir / PDF</button>
+    <button class="btn btn-gold" onclick="exportarJSON()" style="flex:2;min-width:180px;">Exportar evaluación (.json)</button>
+  </div>
+
+  <div style="text-align:center;margin-top:40px;font-size:11px;color:var(--text-muted);">
+    Zirdok Holdings · Executive Ownership Operating System · Confidencial
+  </div>
+
+</div>
+
+<script>
+const FACTORS = [
+  {id:'f1',num:1,name:'Impacto estratégico',q:'¿Qué tan importante es para el crecimiento y escalabilidad de ZH?',peso:20},
+  {id:'f2',num:2,name:'Capacidad de ejecución',q:'¿Esta persona realmente logra que las cosas sucedan?',peso:20},
+  {id:'f3',num:3,name:'Generación de rentabilidad',q:'¿Cuánto dinero o rentabilidad ayuda a generar?',peso:15},
+  {id:'f4',num:4,name:'Creación de sistemas',q:'¿Construye organizaciones escalables o depende de sí mismo?',peso:15},
+  {id:'f5',num:5,name:'Nivel de involucramiento',q:'¿Qué tanto realmente participa y se involucra?',peso:10},
+  {id:'f6',num:6,name:'Multiplicación de personas',q:'¿Mejora el nivel de toda la organización?',peso:10},
+  {id:'f7',num:7,name:'Riesgo y apuesta personal',q:'¿Qué tanto apostó por ZH?',peso:5},
+  {id:'f8',num:8,name:'Alineación cultural y visión',q:'¿Está alineado con la filosofía y visión de ZH?',peso:5},
+];
+
+const MULTIPLIERS = [
+  {id:'m1', label:'Levantó capital relevante para la unidad (≥ USD 500K)', value:1.4},
+  {id:'m2', label:'Cerró alianza estratégica de alto impacto', value:1.3},
+  {id:'m3', label:'Lanzó una nueva unidad rentable desde cero', value:1.4},
+  {id:'m4', label:'Creó sistema corporativo replicable adoptado por ZH', value:1.25},
+  {id:'m5', label:'Transformó EBITDA de la unidad ≥ 40% en el trimestre', value:1.3},
+  {id:'m6', label:'Desarrolló un líder interno que asumió rol clave autónomo', value:1.15},
+];
+
+const TRIGGERS = [
+  {id:'t1', label:'Falta de seguimiento sostenida (2+ semanas sin reporte)', penalty:-10, grave:false},
+  {id:'t2', label:'Conflicto interno que afectó la operación del equipo', penalty:-15, grave:false},
+  {id:'t3', label:'Incumplimiento de KPIs sin justificación documentada', penalty:-10, grave:false},
+  {id:'t4', label:'Baja participación sostenida (< mínimo requerido)', penalty:-15, grave:false},
+  {id:'t5', label:'Daño reputacional a ZH o sus unidades', penalty:-25, grave:true},
+  {id:'t6', label:'Ocultamiento de información operativa o financiera relevante', penalty:-30, grave:true},
+  {id:'t7', label:'Competencia directa con unidades de ZH sin autorización', penalty:-999, grave:true},
+];
+
+const NIVELES = [
+  {min:90,max:999,nombre:'Socio estratégico clave',color:'#C9A84C',bg:'rgba(201,168,76,0.15)',border:'rgba(201,168,76,0.4)',
+    desc:'Participación máxima — phantom equity + profit sharing pleno',
+    p:{profitSharing:'8–12% EBITDA de la unidad',phantomEquity:'2–4% phantom equity + vesting',bono:'Bono por hitos estratégicos',vesting:'Vesting 3 años / cliff 1 año'}},
+  {min:80,max:89,nombre:'Executive coach de alto valor',color:'#5DCAA5',bg:'rgba(93,202,165,0.12)',border:'rgba(93,202,165,0.35)',
+    desc:'Profit sharing sólido + phantom equity con crecimiento gradual',
+    p:{profitSharing:'4–7% EBITDA de la unidad',phantomEquity:'0.5–1.5% phantom equity',bono:'Bono trimestral por resultados',vesting:'Revisión cada 6 meses'}},
+  {min:70,max:79,nombre:'Coach estratégico especializado',color:'#E8C97A',bg:'rgba(232,201,122,0.12)',border:'rgba(232,201,122,0.35)',
+    desc:'Participación moderada ligada a resultados — sin phantom equity aún',
+    p:{profitSharing:'2–4% EBITDA de la unidad',phantomEquity:'No elegible aún',bono:'Bono variable por KPIs',vesting:'Revisión trimestral'}},
+  {min:60,max:69,nombre:'Advisor táctico',color:'#F09C6A',bg:'rgba(240,156,106,0.12)',border:'rgba(240,156,106,0.35)',
+    desc:'Rol consultivo — participación limitada y condicional',
+    p:{profitSharing:'1–2% EBITDA de la unidad',phantomEquity:'No elegible',bono:'Bono por entregables específicos',vesting:'—'}},
+  {min:0,max:59,nombre:'No elegible aún',color:'rgba(255,255,255,0.35)',bg:'rgba(255,255,255,0.06)',border:'rgba(255,255,255,0.1)',
+    desc:'Requiere demostrar impacto — compensación fija únicamente',
+    p:{profitSharing:'Sin participación',phantomEquity:'No elegible',bono:'Compensación fija',vesting:'—'}},
+];
+
+const scores = {};
+FACTORS.forEach(f => scores[f.id] = 5);
+const activeMults = new Set();
+const activeTriggers = new Set();
+
+function buildFactors(){
+  const c = document.getElementById('factors-container');
+  FACTORS.forEach((f,idx)=>{
+    const div = document.createElement('div');
+    div.className='factor';
+    div.style.animationDelay=(idx*0.04)+'s';
+    div.innerHTML=`
+      <div class="factor-top">
+        <div class="factor-info">
+          <div class="factor-tag">Factor ${f.num} · ${f.peso}% del puntaje</div>
+          <div class="factor-name">${f.name}</div>
+          <div class="factor-q">${f.q}</div>
+        </div>
+        <div class="factor-peso">${f.peso}%</div>
+      </div>
+      <div class="slider-row">
+        <input type="range" min="1" max="10" value="5" step="1" id="sl-${f.id}" oninput="onSlider('${f.id}',this.value)" />
+        <div class="score-pill"><div class="score-num" id="sn-${f.id}">5</div><div class="score-denom">/10</div></div>
+      </div>
+      <div class="slider-labels"><span>1 — Sin impacto</span><span>10 — Excepcional</span></div>
+      <div class="dots-row" id="dots-${f.id}"></div>
+    `;
+    c.appendChild(div);
+    renderDots(f.id,5);
+  });
+}
+
+function buildMultipliers(){
+  const c = document.getElementById('mult-container');
+  MULTIPLIERS.forEach(m=>{
+    const div=document.createElement('div');
+    div.className='mult-item';
+    div.id='mult-'+m.id;
+    div.innerHTML=`<div class="mult-check">✓</div><div class="mult-label">${m.label}</div><div class="mult-value">${m.value}x</div>`;
+    div.onclick=()=>toggleMult(m.id);
+    c.appendChild(div);
+  });
+}
+
+function buildTriggers(){
+  const c=document.getElementById('trigger-container');
+  TRIGGERS.forEach(t=>{
+    const div=document.createElement('div');
+    div.className='trigger-item';
+    div.id='trigger-'+t.id;
+    const penLabel = t.penalty===-999 ? 'Terminación' : t.penalty+' pts';
+    const graveLabel = t.grave ? ' ⚠ Trigger grave' : '';
+    div.innerHTML=`<div class="trigger-check">✓</div><div class="trigger-label">${t.label}${graveLabel?'<span style="color:var(--red);font-size:11px;font-weight:600;"> '+graveLabel+'</span>':''}</div><div class="trigger-penalty">${penLabel}</div>`;
+    div.onclick=()=>toggleTrigger(t.id);
+    c.appendChild(div);
+  });
+}
+
+function toggleMult(id){
+  const el=document.getElementById('mult-'+id);
+  if(activeMults.has(id)){ activeMults.delete(id); el.classList.remove('active'); }
+  else { activeMults.add(id); el.classList.add('active'); }
+  recalc();
+}
+
+function toggleTrigger(id){
+  const el=document.getElementById('trigger-'+id);
+  if(activeTriggers.has(id)){ activeTriggers.delete(id); el.classList.remove('active'); }
+  else { activeTriggers.add(id); el.classList.add('active'); }
+  recalc();
+}
+
+function renderDots(fid,val){
+  const wrap=document.getElementById('dots-'+fid);
+  wrap.innerHTML='';
+  for(let i=1;i<=10;i++){
+    const d=document.createElement('div');
+    d.className='dot'+(i<=val?(val>=8?' high':' on'):'');
+    wrap.appendChild(d);
+  }
+}
+
+function onSlider(fid,val){
+  const v=parseInt(val);
+  scores[fid]=v;
+  document.getElementById('sn-'+fid).textContent=v;
+  renderDots(fid,v);
+  recalc();
+}
+
+function recalc(){
+  let base=0;
+  FACTORS.forEach(f=>{ base+=(scores[f.id]*f.peso)/10; });
+  base=Math.round(base*10)/10;
+
+  // best multiplier
+  let bestMult=1;
+  let multLabel='sin multiplicador';
+  activeMults.forEach(id=>{
+    const m=MULTIPLIERS.find(x=>x.id===id);
+    if(m&&m.value>bestMult){ bestMult=m.value; multLabel=m.value+'x'; }
+  });
+
+  // triggers
+  let totalPenalty=0;
+  let terminacion=false;
+  activeTriggers.forEach(id=>{
+    const t=TRIGGERS.find(x=>x.id===id);
+    if(t){ if(t.penalty===-999) terminacion=true; else totalPenalty+=t.penalty; }
+  });
+
+  let final;
+  if(terminacion){
+    final=-1;
+  } else {
+    final=Math.max(0, Math.round((base*bestMult+totalPenalty)*10)/10);
+  }
+
+  // display
+  const bigEl=document.getElementById('score-big');
+  const subEl=document.getElementById('score-sub');
+  if(terminacion){
+    bigEl.textContent='—';
+    subEl.textContent='Trigger de terminación activo';
+    bigEl.style.color='rgba(255,100,100,0.8)';
+  } else {
+    bigEl.textContent=final.toFixed(1);
+    bigEl.style.color='var(--gold-light)';
+    let subParts=`base ${base.toFixed(1)}`;
+    if(bestMult>1) subParts+=` × ${bestMult}`;
+    if(totalPenalty<0) subParts+=` ${totalPenalty} pts por triggers`;
+    subEl.textContent=subParts;
+  }
+
+  // breakdown boxes
+  const bd=document.getElementById('score-breakdown');
+  bd.innerHTML=`
+    <div class="score-box"><div class="score-box-label">Puntaje base</div><div class="score-box-val">${base.toFixed(1)}</div><div class="score-box-note">de 100 pts posibles</div></div>
+    <div class="score-box"><div class="score-box-label">Multiplicador</div><div class="score-box-val">${bestMult>1?bestMult+'x':'—'}</div><div class="score-box-note">${bestMult>1?multLabel:'sin evento extraordinario'}</div></div>
+    <div class="score-box"><div class="score-box-label">Reducción triggers</div><div class="score-box-val" style="color:${totalPenalty<0?'rgba(255,150,150,0.9)':'rgba(255,255,255,0.9)'}">${totalPenalty<0?totalPenalty+' pts':'—'}</div><div class="score-box-note">${activeTriggers.size>0?activeTriggers.size+' trigger(s) activo(s)':'sin triggers'}</div></div>
+  `;
+
+  // nivel
+  const nivel = terminacion ? null : (NIVELES.find(n=>final>=n.min&&final<=n.max)||NIVELES[NIVELES.length-1]);
+  const badge=document.getElementById('nivel-badge');
+  const desc=document.getElementById('nivel-desc');
+  if(terminacion){
+    badge.textContent='Terminación del acuerdo';
+    badge.style.background='rgba(139,26,26,0.3)';
+    badge.style.color='rgba(255,150,150,0.9)';
+    badge.style.border='1px solid rgba(139,26,26,0.5)';
+    desc.textContent='Trigger grave activo — requiere revisión inmediata del board';
+  } else {
+    badge.textContent=nivel.nombre;
+    badge.style.background=nivel.bg;
+    badge.style.color=nivel.color;
+    badge.style.border='1px solid '+nivel.border;
+    desc.textContent=nivel.desc;
+  }
+
+  // participación
+  const pg=document.getElementById('p-grid');
+  const labels={profitSharing:'Profit sharing',phantomEquity:'Phantom equity',bono:'Bono variable',vesting:'Vesting / revisión'};
+  pg.innerHTML='';
+  if(!terminacion&&nivel){
+    Object.entries(nivel.p).forEach(([k,v])=>{
+      const cell=document.createElement('div');
+      cell.className='p-cell';
+      cell.innerHTML=`<div class="p-cell-label">${labels[k]}</div><div class="p-cell-value">${v}</div>`;
+      pg.appendChild(cell);
+    });
+  } else if(terminacion){
+    pg.innerHTML=`<div class="p-cell" style="grid-column:1/-1"><div class="p-cell-label">Estado</div><div class="p-cell-value" style="color:rgba(255,150,150,0.9)">Acuerdo en revisión por causa justificada. Participación suspendida hasta resolución del board.</div></div>`;
+  }
+
+  // desglose
+  const des=document.getElementById('desglose');
+  des.innerHTML='';
+  FACTORS.forEach(f=>{
+    const pts=((scores[f.id]*f.peso)/10).toFixed(1);
+    const pct=Math.round((scores[f.id]/10)*100);
+    const row=document.createElement('div');
+    row.className='desglose-row';
+    row.innerHTML=`<div class="desglose-name">F${f.num} ${f.name}</div><div class="desglose-bar-wrap"><div class="desglose-bar" style="width:${pct}%"></div></div><div class="desglose-pts">${pts}</div>`;
+    des.appendChild(row);
+  });
+}
+
+function resetForm(){
+  if(!confirm('¿Limpiar toda la evaluación?')) return;
+  ['coach-name','unidad','rol','periodo','evaluador','notas'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('fecha').value=new Date().toISOString().split('T')[0];
+  FACTORS.forEach(f=>{ scores[f.id]=5; document.getElementById('sl-'+f.id).value=5; document.getElementById('sn-'+f.id).textContent=5; renderDots(f.id,5); });
+  activeMults.forEach(id=>{ document.getElementById('mult-'+id).classList.remove('active'); }); activeMults.clear();
+  activeTriggers.forEach(id=>{ document.getElementById('trigger-'+id).classList.remove('active'); }); activeTriggers.clear();
+  recalc();
+}
+
+function exportarJSON(){
+  const nombre=document.getElementById('coach-name').value||'sin-nombre';
+  const unidad=document.getElementById('unidad').value||'sin-unidad';
+  const final=parseFloat(document.getElementById('score-big').textContent)||0;
+  const nivel=NIVELES.find(n=>final>=n.min&&final<=n.max)||NIVELES[NIVELES.length-1];
+  const multsActivos=Array.from(activeMults).map(id=>MULTIPLIERS.find(m=>m.id===id));
+  const triggersActivos=Array.from(activeTriggers).map(id=>TRIGGERS.find(t=>t.id===id));
+  const data={
+    meta:{sistema:'Zirdok Holdings — Executive Ownership Operating System',coach:nombre,unidad,rol:document.getElementById('rol').value,periodo:document.getElementById('periodo').value,evaluador:document.getElementById('evaluador').value,fecha:document.getElementById('fecha').value,generado:new Date().toISOString()},
+    resultado:{puntajeFinal:final,nivel:nivel?.nombre||'Terminación',participacion:nivel?.p||{}},
+    factores:FACTORS.map(f=>({factor:f.num,nombre:f.name,peso:f.peso,calificacion:scores[f.id],puntosObtenidos:parseFloat(((scores[f.id]*f.peso)/10).toFixed(1))})),
+    multiplicadores:multsActivos.map(m=>({label:m.label,valor:m.value})),
+    triggers:triggersActivos.map(t=>({label:t.label,penalizacion:t.penalty,grave:t.grave})),
+    notas:document.getElementById('notas').value,
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`ZH_Eval_${nombre.replace(/\s+/g,'_')}_${unidad.replace(/\s+/g,'_')}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('fecha').value=new Date().toISOString().split('T')[0];
+buildFactors();
+buildMultipliers();
+buildTriggers();
+recalc();
+</script>
+</body>
+</html>
